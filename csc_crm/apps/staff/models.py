@@ -155,7 +155,7 @@ class Staff(models.Model):
 
 # ===== Overview =====
 
-# data
+# Lead
 class Lead(models.Model):
 
     STATUS_CHOICES = [
@@ -204,9 +204,7 @@ class Lead(models.Model):
         return self.name
 
 
-# =========================================
 # LEAD ACTIVITIES
-# =========================================
 
 class LeadActivity(models.Model):
 
@@ -251,9 +249,7 @@ class LeadActivity(models.Model):
         return self.title
 
 
-# =========================================
 # ATTENDANCE
-# =========================================
 
 class Attendance(models.Model):
 
@@ -313,9 +309,7 @@ class Attendance(models.Model):
         return 0
 
 
-# =========================================
 # REVENUE
-# =========================================
 
 class Revenue(models.Model):
 
@@ -358,9 +352,7 @@ class Revenue(models.Model):
         return f"{self.amount} - {self.staff.full_name()}"
 
 
-# =========================================
 # SKILLS
-# =========================================
 
 class Skill(models.Model):
 

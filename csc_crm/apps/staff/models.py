@@ -153,6 +153,7 @@ class Staff(models.Model):
         return self.performance_rating
 
 
+
 # ===== Overview =====
 
 # Lead
@@ -167,7 +168,7 @@ class Lead(models.Model):
     ]
 
     staff = models.ForeignKey(
-        Staff,
+        'Staff',
         on_delete=models.CASCADE,
         related_name='leads'
     )
@@ -197,7 +198,6 @@ class Lead(models.Model):
 
     class Meta:
         db_table = 'leads'
-
         ordering = ['-created_at']
 
     def __str__(self):
@@ -205,7 +205,6 @@ class Lead(models.Model):
 
 
 # LEAD ACTIVITIES
-
 class LeadActivity(models.Model):
 
     ACTIVITY_TYPES = [
@@ -223,7 +222,7 @@ class LeadActivity(models.Model):
     )
 
     staff = models.ForeignKey(
-        Staff,
+        'Staff',
         on_delete=models.CASCADE,
         related_name='lead_activities'
     )
@@ -242,7 +241,6 @@ class LeadActivity(models.Model):
 
     class Meta:
         db_table = 'lead_activities'
-
         ordering = ['-created_at']
 
     def __str__(self):
@@ -250,7 +248,6 @@ class LeadActivity(models.Model):
 
 
 # ATTENDANCE
-
 class Attendance(models.Model):
 
     STATUS_CHOICES = [
@@ -260,7 +257,7 @@ class Attendance(models.Model):
     ]
 
     staff = models.ForeignKey(
-        Staff,
+        'Staff',
         on_delete=models.CASCADE,
         related_name='attendance'
     )
@@ -288,33 +285,24 @@ class Attendance(models.Model):
 
     class Meta:
         db_table = 'attendance'
-
         ordering = ['-date']
 
     def __str__(self):
-        return f"{self.staff.full_name()} - {self.date}"
+        return f"{self.staff} - {self.date}"
 
     @property
     def working_hours(self):
-
         if self.logout_time:
-
             diff = self.logout_time - self.login_time
-
-            return round(
-                diff.total_seconds() / 3600,
-                2
-            )
-
+            return round(diff.total_seconds() / 3600, 2)
         return 0
 
 
 # REVENUE
-
 class Revenue(models.Model):
 
     staff = models.ForeignKey(
-        Staff,
+        'Staff',
         on_delete=models.CASCADE,
         related_name='revenues'
     )
@@ -345,19 +333,17 @@ class Revenue(models.Model):
 
     class Meta:
         db_table = 'revenues'
-
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"{self.amount} - {self.staff.full_name()}"
+        return f"{self.amount} - {self.staff}"
 
 
 # SKILLS
-
 class Skill(models.Model):
 
     staff = models.ForeignKey(
-        Staff,
+        'Staff',
         on_delete=models.CASCADE,
         related_name='skills'
     )
